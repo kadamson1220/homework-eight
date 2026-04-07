@@ -1,0 +1,279 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* CSS Variables */
+:root {
+  --primary-color: #8ec4e8;
+  --secondary-color: #2ecc71;
+  --font-family: "Arial", sans-serif;
+  --nav-h: 60px;
+  --nav-link-color: #dfd8d8;
+  --background-nav-color: #333;
+  --creme-color: #dddccb;
+  --sand-color: #c2aa81;
+  --darkblue-color: #1d3b4f;
+  --earthy-color: #804e2d;
+  --glacial-color: #a6c0ca;
+  --forest-color: #576f3f;
+  --pine-color: #223c31;
+  --charcoal-color: #303032;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-size: 16px;
+  font-family: var(--font-family);
+  background: var(--earthy-color);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-bottom: 16px;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-h);
+  background-color: var(--creme-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 100;
+}
+
+.logo {
+  color: var(--pine-color);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.logo span {
+  color: var(--forest-color);
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: var(--pine-color);
+  text-decoration: none;
+  padding: 0.4em 1rem;
+  border-radius: 5px;
+}
+
+nav a:hover {
+  color: var(--forest-color);
+}
+
+nav a.active {
+  background-color: var(--pine-color);
+  color: var(--creme-color);
+}
+
+main {
+  margin-top: var(--nav-h);
+  padding: 2rem;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: var(--sand-color);
+  min-height: calc(100vh - var(--nav-h));
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.page p {
+  line-height: 1.6;
+}
+
+.page img {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero h1 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 2.5rem;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+  padding: 0 1rem;
+  margin: 0;
+}
+
+.home-page .intro-box,
+.home-page .home-section,
+.home-page .home-highlight {
+  background: var(--creme-color);
+  padding: 1.25rem;
+  border-radius: 12px;
+  line-height: 1.7;
+}
+
+.home-page .home-section h2 {
+  margin-bottom: 10px;
+}
+
+.home-page .home-highlight {
+  font-weight: bold;
+}
+
+.facts-list {
+  margin-left: 1.2rem;
+}
+
+.facts-list li {
+  margin-bottom: 8px;
+}
+
+.about-page .intro {
+  background: var(--creme-color);
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.split {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.split.reverse {
+  flex-direction: row-reverse;
+}
+
+.split .image,
+.split .text {
+  flex: 1;
+}
+
+.split .image img {
+  height: 260px;
+}
+
+.split .text {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.activities-page .intro,
+.activities-page .section-box {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.activity-grid {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.activity-card {
+  flex: 1 1 240px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.activity-card img {
+  height: 160px;
+}
+
+.activity-card h3 {
+  padding: 10px;
+}
+
+.activity-card p {
+  padding: 0 10px 10px;
+}
+
+.directions-box ul {
+  margin-left: 1.2rem;
+}
+
+.directions-box li {
+  margin-bottom: 8px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: var(--earthy-color);
+  color: var(--creme-color);
+  margin-top: 20px;
+  border-radius: 12px;
+}
+
+.page {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.page.page-loaded {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 700px) {
+  .split,
+  .split.reverse {
+    flex-direction: column;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  nav {
+    gap: 10px;
+  }
+
+  nav a {
+    padding: 0.3em 0.7rem;
+  }
+
+  .activity-grid {
+    flex-direction: column;
+  }
+}
